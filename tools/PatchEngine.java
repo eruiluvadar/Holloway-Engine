@@ -51,4 +51,5 @@ public class PatchEngine { static final String P = "age/of/civilizations2/jakows
     add("Event_Outcome_Occupy", "outcomeAction", "()V", v -> { v.visitVarInsn(Opcodes.ALOAD, 0); call(v, "spared", "(L" + P + "Event_Outcome_Occupy;)Z"); stop(v); }); add("Map_BG", "drawMinimapTexture_Generate", "(Lcom/badlogic/gdx/graphics/g2d/SpriteBatch;)V", v -> { call(v, "later", "()Z"); stop(v); });
     ends("ConfigINI", "readConfig", "()V", Opcodes.RETURN, v -> call(v, "size", "()V"));
     ends("AoCGame", "getIOSSafeAreaInsets_LeftRight", "()Lcom/badlogic/gdx/math/Vector2;", Opcodes.ARETURN, v -> call(v, "safe", "(Lcom/badlogic/gdx/math/Vector2;)Lcom/badlogic/gdx/math/Vector2;"));
+    add("AI_Style", "relocateLostCapital", "(I)V", v -> { v.visitVarInsn(Opcodes.ILOAD, 1); call(v, "landless", "(I)Z"); stop(v); });
     System.out.println("engine methods connected " + total); } }
