@@ -32,7 +32,7 @@ public class PatchEngine { static final String P = "age/of/civilizations2/jakows
     r.accept(new ClassVisitor(Opcodes.ASM9, w) { public MethodVisitor visitMethod(int ac, String n, String de, String s, String[] e) { MethodVisitor v = super.visitMethod(ac, n, de, s, e); if (!n.equals(m) || !de.equals(d)) return v;
       return new MethodVisitor(Opcodes.ASM9, v) { public void visitInsn(int o) { if (o == op) { k[0]++; tail.accept(mv); } super.visitInsn(o); } }; } }, 0); if (k[0] < 1) throw new RuntimeException(cls + "." + m + " has no end"); Files.createDirectories(out.getParent()); Files.write(out, w.toByteArray()); total++; }
   public static void main(String[] a) throws Exception {
-    for (String m : new String[]{"loadNextMusic", "playStartMusic"}) add("SoundsManager", m, "()V", v -> { v.visitVarInsn(Opcodes.ALOAD, 0); call(v, "song", "(L" + P + "SoundsManager;)V"); });
+    add("SoundsManager", "loadNextMusic", "()V", v -> { v.visitVarInsn(Opcodes.ALOAD, 0); call(v, "song", "(L" + P + "SoundsManager;)V"); });
     add("Game", "build_Leaders", "()V", v -> { v.visitVarInsn(Opcodes.ALOAD, 0); call(v, "ruled", "(L" + P + "Game;)Z"); stop(v); });
     add("DiplomacyManager", "sendPeaceTreaty", "(ZIL" + P + "PeaceTreaty_GameData;)V", v -> { v.visitVarInsn(Opcodes.ALOAD, 2); call(v, "tooSoon", "(L" + P + "PeaceTreaty_GameData;)Z"); stop(v); });
     add("Game", "declareWar", "(IIZ)V", v -> { v.visitVarInsn(Opcodes.ILOAD, 1); v.visitVarInsn(Opcodes.ILOAD, 2); call(v, "allies", "(II)Z"); stop(v); v.visitVarInsn(Opcodes.ILOAD, 1); v.visitVarInsn(Opcodes.ILOAD, 2); call(v, "news", "(II)V"); });
